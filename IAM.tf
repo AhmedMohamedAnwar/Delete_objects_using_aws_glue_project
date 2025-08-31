@@ -2,8 +2,8 @@
 
 data "aws_iam_policy_document" "policy_document" {
   statement {
-    sid = ""
-    effect = "Allow"
+    sid     = ""
+    effect  = "Allow"
     actions = [
       "sts:AssumeRole",
     ]
@@ -36,8 +36,8 @@ data "aws_iam_policy_document" "role_document" {
 #
 
 resource "aws_iam_role_policy" "glue_policy" {
-  name = "glue_policy"
-  role = aws_iam_role.test_role.id
+  name   = "glue_policy"
+  role   = aws_iam_role.test_role.id
   policy = data.aws_iam_policy_document.policy_document.json
 }
 
